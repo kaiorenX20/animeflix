@@ -5,6 +5,7 @@ import Router from 'next/router';
 import { DefaultSeo } from 'next-seo';
 import { Provider } from 'react-redux';
 
+import JarvisChat from '@components/JarvisChat';
 import progressBar from '@components/Progress';
 import { useStore } from '@store/store';
 
@@ -55,7 +56,10 @@ function MyApp({ Component, pageProps }: AppProps) {
         }}
       />
       <Provider store={reduxStore}>
-        <Component {...pageProps} />
+        <main>
+          <Component {...pageProps} />
+          <JarvisChat />
+        </main>
       </Provider>
     </>
   );
